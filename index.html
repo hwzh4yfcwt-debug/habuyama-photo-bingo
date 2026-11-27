@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>垣生山 景色フォトビンゴ</title><style>*{box-sizing:border-box}body{margin:0;background:#edf5ed;color:#234d35;font-family:system-ui,sans-serif;text-align:center}main{max-width:600px;margin:auto;padding:16px}h1{font-size:25px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cell{position:relative;aspect-ratio:1;border:2px solid #83a98a;border-radius:12px;overflow:hidden;background:white;display:grid;place-content:center;gap:5px;font-weight:bold;font-size:14px}.cell input{position:absolute;inset:0;width:100%;height:100%;opacity:0;z-index:3;cursor:pointer}.cell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.cell img[hidden]{display:none}.cell.done span{position:absolute;bottom:0;left:0;right:0;background:#173b29d9;color:white;padding:5px;z-index:2}.cell.win{border:4px solid #e7aa28}#status{padding:12px;background:white;border-radius:12px;font-weight:bold}button{padding:12px;border:1px solid #83a98a;border-radius:10px;background:white;color:#234d35;margin-top:16px}#nickname-form{max-width:320px;margin:24px auto}#nickname-form label{display:block;font-weight:bold;margin-bottom:8px}#nickname{width:100%;padding:12px;border:1px solid #83a98a;border-radius:10px;font:inherit;font-size:16px;color:inherit}#nickname-error:empty{display:none}</style><main><h1>🌿 垣生山 景色フォトビンゴ</h1><form id="nickname-form" hidden><label for="nickname">ニックネーム</label><input id="nickname" type="text" maxlength="24" required aria-describedby="nickname-error"><p id="nickname-error" role="status"></p><button type="submit">ビンゴを始める</button></form><div id="bingo" hidden><p>お題を押して写真を撮ろう！</p><p id="status" aria-live="polite">0 / 9 マス</p><div class="grid"><label class="cell"><img hidden alt="飛行機の写真"><b>📷</b><span>飛行機</span><input type="file" accept="image/*" capture="environment" aria-label="飛行機を撮影"></label><label class="cell"><img hidden alt="海の写真"><b>📷</b><span>海</span><input type="file" accept="image/*" capture="environment" aria-label="海を撮影"></label><label class="cell"><img hidden alt="山頂の看板の写真"><b>📷</b><span>山頂の看板</span><input type="file" accept="image/*" capture="environment" aria-label="山頂の看板を撮影"></label><label class="cell"><img hidden alt="船の写真"><b>📷</b><span>船</span><input type="file" accept="image/*" capture="environment" aria-label="船を撮影"></label><label class="cell"><img hidden alt="階段の写真"><b>📷</b><span>階段</span><input type="file" accept="image/*" capture="environment" aria-label="階段を撮影"></label><label class="cell"><img hidden alt="街並みの写真"><b>📷</b><span>街並み</span><input type="file" accept="image/*" capture="environment" aria-label="街並みを撮影"></label><label class="cell"><img hidden alt="大きな木の写真"><b>📷</b><span>大きな木</span><input type="file" accept="image/*" capture="environment" aria-label="大きな木を撮影"></label><label class="cell"><img hidden alt="案内板の写真"><b>📷</b><span>案内板</span><input type="file" accept="image/*" capture="environment" aria-label="案内板を撮影"></label><label class="cell"><img hidden alt="好きな景色の写真"><b>📷</b><span>好きな景色</span><input type="file" accept="image/*" capture="environment" aria-label="好きな景色を撮影"></label></div><p>縦・横・斜めのどれか1列でクリア！</p><small>写真はこのブラウザに保存され、サーバーには送信されません。</small><br><small id="storage-status" role="status"></small><button id="reset">最初からやり直す</button></div></main><script>
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>垣生山 景色フォトビンゴ</title><style>*{box-sizing:border-box}body{margin:0;background:#edf5ed;color:#234d35;font-family:system-ui,sans-serif;text-align:center}main{max-width:600px;margin:auto;padding:16px}h1{font-size:25px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cell{position:relative;aspect-ratio:1;border:2px solid #83a98a;border-radius:12px;overflow:hidden;background:white;display:grid;place-content:center;gap:5px;font-weight:bold;font-size:14px}.cell input{position:absolute;inset:0;width:100%;height:100%;opacity:0;z-index:3;cursor:pointer}.cell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.cell img[hidden]{display:none}.cell.done span{position:absolute;bottom:0;left:0;right:0;background:#173b29d9;color:white;padding:5px;z-index:2}.cell.win{border:4px solid #e7aa28}#status{padding:12px;background:white;border-radius:12px;font-weight:bold}button{padding:12px;border:1px solid #83a98a;border-radius:10px;background:white;color:#234d35;margin-top:16px}#nickname-form{max-width:320px;margin:24px auto}#nickname-form label{display:block;font-weight:bold;margin-bottom:8px}#nickname{width:100%;padding:12px;border:1px solid #83a98a;border-radius:10px;font:inherit;font-size:16px;color:inherit}#nickname-error:empty{display:none}#live-players{margin-top:18px;padding:12px;background:white;border-radius:12px}#live-players h2{font-size:16px;margin:0 0 8px}#player-list{list-style:none;padding:0;margin:0;max-height:13rem;overflow:auto}#player-list li{padding:5px;overflow-wrap:anywhere}#live-status:empty{display:none}#bingo-announcement:not(:empty){position:fixed;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;max-width:550px;margin:auto;padding:14px;border-radius:12px;background:#234d35;color:white;font-weight:bold;z-index:5;pointer-events:none;overflow-wrap:anywhere}</style><main><h1>🌿 垣生山 景色フォトビンゴ</h1><form id="nickname-form" hidden><label for="nickname">ニックネーム</label><input id="nickname" type="text" maxlength="24" required aria-describedby="nickname-error"><small>ニックネームとビンゴの進み具合は参加者に表示されます。</small><p id="nickname-error" role="status"></p><button type="submit">ビンゴを始める</button></form><div id="bingo" hidden><p>お題を押して写真を撮ろう！</p><p id="status" aria-live="polite">0 / 9 マス</p><div class="grid"><label class="cell"><img hidden alt="飛行機の写真"><b>📷</b><span>飛行機</span><input type="file" accept="image/*" capture="environment" aria-label="飛行機を撮影"></label><label class="cell"><img hidden alt="海の写真"><b>📷</b><span>海</span><input type="file" accept="image/*" capture="environment" aria-label="海を撮影"></label><label class="cell"><img hidden alt="山頂の看板の写真"><b>📷</b><span>山頂の看板</span><input type="file" accept="image/*" capture="environment" aria-label="山頂の看板を撮影"></label><label class="cell"><img hidden alt="船の写真"><b>📷</b><span>船</span><input type="file" accept="image/*" capture="environment" aria-label="船を撮影"></label><label class="cell"><img hidden alt="階段の写真"><b>📷</b><span>階段</span><input type="file" accept="image/*" capture="environment" aria-label="階段を撮影"></label><label class="cell"><img hidden alt="街並みの写真"><b>📷</b><span>街並み</span><input type="file" accept="image/*" capture="environment" aria-label="街並みを撮影"></label><label class="cell"><img hidden alt="大きな木の写真"><b>📷</b><span>大きな木</span><input type="file" accept="image/*" capture="environment" aria-label="大きな木を撮影"></label><label class="cell"><img hidden alt="案内板の写真"><b>📷</b><span>案内板</span><input type="file" accept="image/*" capture="environment" aria-label="案内板を撮影"></label><label class="cell"><img hidden alt="好きな景色の写真"><b>📷</b><span>好きな景色</span><input type="file" accept="image/*" capture="environment" aria-label="好きな景色を撮影"></label></div><p>縦・横・斜めのどれか1列でクリア！</p><small>写真はこのブラウザに保存され、サーバーには送信されません。</small><br><small id="storage-status" role="status"></small><button id="reset">最初からやり直す</button><section id="live-players" aria-labelledby="players-title"><h2 id="players-title">みんなの進み具合</h2><p id="live-status" role="status">参加者の状況に接続中…</p><ul id="player-list"></ul></section><div id="bingo-announcement" role="status" aria-atomic="true"></div></div></main><script>
 const nicknameForm = document.querySelector('#nickname-form');
 const nicknameInput = document.querySelector('#nickname');
 const nicknameError = document.querySelector('#nickname-error');
@@ -35,6 +35,7 @@ nicknameForm.addEventListener('submit', event => {
     // Continue with the nickname for this visit.
   }
   showBingo();
+  if (lastBoard) shareBoard(lastBoard.count, lastBoard.bingo, false);
 });
 
 
@@ -53,18 +54,123 @@ let boardVersion = null;
 let generation = 0;
 let queue;
 
+const liveStatus = document.querySelector('#live-status');
+const playerList = document.querySelector('#player-list');
+const announcement = document.querySelector('#bingo-announcement');
+let winnerTimer;
+let sharedBoard;
+let shareConnection;
+let lastBoard;
+let waitingWin = false;
+
+function shareBoard(count, bingo, announce) {
+  const newWin = announce && bingo && !lastBoard?.bingo;
+  lastBoard = {count, bingo};
+  if (!nickname) return;
+  if (!bingo) waitingWin = false;
+  if (sharedBoard) {
+    sharedBoard(lastBoard, newWin);
+    return;
+  }
+  waitingWin ||= newWin;
+  if (!shareConnection) {
+    shareConnection = connectSharedBoard().catch(error => {
+      console.warn('Bingo sync:', error);
+      liveStatus.textContent = '共有に接続できません。ページを開き直してください。';
+    });
+  }
+}
+
+async function connectSharedBoard() {
+  const sdk = 'https://www.gstatic.com/firebasejs/12.6.0/';
+  const [{initializeApp}, {getAuth, signInAnonymously}, database] = await Promise.all([
+    import(sdk + 'firebase-app.js'),
+    import(sdk + 'firebase-auth.js'),
+    import(sdk + 'firebase-database.js')
+  ]);
+  const app = initializeApp({"apiKey":"AIzaSyDUXJmRS_J4W4qiHIl6rRY9gER4pDZ3Bxw","authDomain":"habuyama-photo-bingo.firebaseapp.com","projectId":"habuyama-photo-bingo","appId":"1:262907241923:web:da65fe9d93830b76a78976","databaseURL":"https://habuyama-photo-bingo-default-rtdb.asia-southeast1.firebasedatabase.app"});
+  const auth = getAuth(app);
+  await auth.authStateReady();
+  const user = auth.currentUser || (await signInAnonymously(auth)).user;
+  const shared = database.getDatabase(app);
+  const own = database.ref(shared, 'players/' + user.uid);
+  const newest = database.query(database.ref(shared, 'players'),
+    database.orderByChild('updatedAt'), database.limitToLast(100));
+  const seenWins = new Map();
+  let initialized = false;
+  let connected = false;
+  let timeOffset = 0;
+
+  function connectionStatus() {
+    liveStatus.textContent = connected && initialized ? '' : '参加者の状況に接続中…';
+  }
+
+  database.onValue(database.ref(shared, '.info/serverTimeOffset'), snapshot => {
+    timeOffset = snapshot.val() || 0;
+  });
+  database.onValue(database.ref(shared, '.info/connected'), snapshot => {
+    connected = snapshot.val() === true;
+    connectionStatus();
+  });
+  database.onValue(newest, snapshot => {
+    const rows = [];
+    const winners = [];
+    const now = Date.now() + timeOffset;
+    snapshot.forEach(entry => {
+      const player = entry.val();
+      const seen = seenWins.get(entry.key) || 0;
+      if (player.wonAt > seen) {
+        seenWins.set(entry.key, player.wonAt);
+        if (initialized && entry.key !== user.uid && player.bingo &&
+            !document.hidden && player.wonAt >= now - 60000) {
+          winners.push(player.nickname);
+        }
+      }
+      const row = document.createElement('li');
+      const name = document.createElement('bdi');
+      name.textContent = player.nickname + (entry.key === user.uid ? '（あなた）' : '');
+      row.append(name, '　' + player.count + ' / 9 マス' + (player.bingo ? '　🎉 ビンゴ' : ''));
+      rows.unshift(row);
+    });
+    playerList.replaceChildren(...rows);
+    initialized = true;
+    connectionStatus();
+    if (winners.length) {
+      clearTimeout(winnerTimer);
+      announcement.textContent = '🎉 ' + winners.join('、') + 'さんがビンゴ！';
+      winnerTimer = setTimeout(() => { announcement.textContent = ''; }, 10000);
+    }
+  }, error => {
+    console.warn('Bingo feed:', error);
+    liveStatus.textContent = '参加者の状況を取得できません。ページを開き直してください。';
+  });
+
+  sharedBoard = (board, won) => {
+    const changes = {nickname, ...board, updatedAt: database.serverTimestamp()};
+    if (won) changes.wonAt = database.serverTimestamp();
+    database.update(own, changes).catch(error => {
+      console.warn('Bingo update:', error);
+      liveStatus.textContent = '進み具合を共有できませんでした。';
+    });
+  };
+  sharedBoard(lastBoard, waitingWin);
+  waitingWin = false;
+}
+
+
 function setBusy(busy) {
   inputs.forEach(input => { input.disabled = busy; });
   reset.disabled = busy;
 }
 
-function update() {
+function update(announce = false) {
   const wins = lines.filter(line => line.every(i => urls[i]));
   cells.forEach((cell, i) => {
     cell.classList.toggle('win', wins.some(line => line.includes(i)));
   });
-  status.textContent = (wins.length ? '🎉 BINGO！　' : '') +
-    urls.filter(Boolean).length + ' / ' + cells.length + ' マス';
+  const count = urls.filter(Boolean).length;
+  status.textContent = (wins.length ? '🎉 BINGO！　' : '') + count + ' / ' + cells.length + ' マス';
+  shareBoard(count, wins.length > 0, announce);
 }
 
 function showPhoto(i, url) {
@@ -160,6 +266,7 @@ async function restore() {
   } catch (error) {
     db?.close();
     db = undefined;
+    update();
     storageStatus.textContent = '保存した写真を読み込めません。このまま撮った写真は一時表示のみです。';
   } finally {
     setBusy(false);
@@ -209,7 +316,7 @@ inputs.forEach((input, i) => {
         }
         showPhoto(i, url);
         url = null;
-        update();
+        update(true);
         storageStatus.textContent = saved ? '' : '写真は一時表示のみです。このページを閉じると消えます。';
       } catch (error) {
         if (selectedGeneration === generation) {
