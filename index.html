@@ -4,7 +4,8 @@ const nicknameInput = document.querySelector('#nickname');
 const nicknameError = document.querySelector('#nickname-error');
 const bingo = document.querySelector('#bingo');
 const boardPath = location.pathname.replace(/\/index\.html$/, '/');
-const nicknameKey = 'habuyama-photo-bingo:nickname:' + boardPath;
+const roundStart = 1797155910000;
+const nicknameKey = 'habuyama-photo-bingo:nickname:round-20261213:' + boardPath;
 
 function showBingo() {
   nicknameForm.hidden = true;
@@ -118,6 +119,7 @@ async function connectSharedBoard() {
     const now = Date.now() + timeOffset;
     snapshot.forEach(entry => {
       const player = entry.val();
+      if (!player || !(player.updatedAt >= roundStart)) return;
       const seen = seenWins.get(entry.key) || 0;
       if (player.wonAt > seen) {
         seenWins.set(entry.key, player.wonAt);
@@ -147,7 +149,7 @@ async function connectSharedBoard() {
 
   sharedBoard = (board, won) => {
     const changes = {nickname, ...board, updatedAt: database.serverTimestamp()};
-    if (won) changes.wonAt = database.serverTimestamp();
+    changes.wonAt = won ? database.serverTimestamp() : null;
     database.update(own, changes).catch(error => {
       console.warn('Bingo update:', error);
       liveStatus.textContent = '進み具合を共有できませんでした。';
@@ -185,7 +187,7 @@ function showPhoto(i, url) {
 
 function openBoard() {
   return new Promise((resolve, reject) => {
-    const request = indexedDB.open('habuyama-photo-bingo:photo-v2:' + boardPath, 1);
+    const request = indexedDB.open('habuyama-photo-bingo:photo-round-20261213:' + boardPath, 1);
     let timedOut = false;
     const timeout = setTimeout(() => {
       timedOut = true;
