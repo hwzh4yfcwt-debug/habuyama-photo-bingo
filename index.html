@@ -1,12 +1,14 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>垣生山 景色フォトビンゴ</title><style>*{box-sizing:border-box}body{margin:0;background:#edf5ed;color:#234d35;font-family:system-ui,sans-serif;text-align:center}main{max-width:600px;margin:auto;padding:16px}h1{font-size:25px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cell{position:relative;aspect-ratio:1;border:2px solid #83a98a;border-radius:12px;overflow:hidden;background:white;display:grid;place-content:center;gap:5px;font-weight:bold;font-size:14px}.cell input{position:absolute;inset:0;width:100%;height:100%;opacity:0;z-index:3;cursor:pointer}.cell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.cell img[hidden]{display:none}.cell.done span{position:absolute;bottom:0;left:0;right:0;background:#173b29d9;color:white;padding:5px;z-index:2}.cell.win{border:4px solid #e7aa28}#status{padding:12px;background:white;border-radius:12px;font-weight:bold}button{padding:12px;border:1px solid #83a98a;border-radius:10px;background:white;color:#234d35;margin-top:16px}#nickname-form{max-width:320px;margin:24px auto}#nickname-form label{display:block;font-weight:bold;margin-bottom:8px}#nickname{width:100%;padding:12px;border:1px solid #83a98a;border-radius:10px;font:inherit;font-size:16px;color:inherit}#nickname-error:empty{display:none}#live-players{margin-top:18px;padding:12px;background:white;border-radius:12px}#live-players h2{font-size:16px;margin:0 0 8px}#player-list{list-style:none;padding:0;margin:0;max-height:13rem;overflow:auto}#player-list li{padding:5px;overflow-wrap:anywhere}#live-status:empty{display:none}#bingo-announcement:not(:empty){position:fixed;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;max-width:550px;margin:auto;padding:14px;border-radius:12px;background:#234d35;color:white;font-weight:bold;z-index:5;pointer-events:none;overflow-wrap:anywhere}.cell .sample{opacity:.48}.cell.done .sample{display:none}.cell span{position:absolute;bottom:0;left:0;right:0;background:#ffffffd9;padding:5px;z-index:2}.cell .photo{z-index:1}h1{white-space:nowrap;font-size:clamp(15px,5.6vw,25px)}.cell span,.cell.done span{white-space:nowrap;font-size:clamp(8px,2.35vw,14px);padding:5px 1px;letter-spacing:-.025em}#status{white-space:nowrap;font-size:clamp(12px,4vw,16px)}#bingo>p{white-space:nowrap;font-size:clamp(10px,3.5vw,16px)}@media(max-width:380px){main{padding:10px}.grid{gap:5px}}.cell.done .photo{display:block!important;opacity:1;z-index:1}.cell.done .sample{display:none!important}</style><main><h1>🌿 垣生山 景色フォトビンゴ</h1><form id="nickname-form" hidden><label for="nickname">ニックネーム</label><input id="nickname" type="text" maxlength="24" required aria-describedby="nickname-error"><small>ニックネームとビンゴの進み具合は参加者に表示されます。</small><p id="nickname-error" role="status"></p><button type="submit">ビンゴを始める</button></form><div id="bingo" hidden><p>お題を押して写真を撮ろう！</p><p id="status" aria-live="polite">0 / 9 マス</p><div class="grid"><label class="cell"><img class="sample" src="bingo-1.jpg" alt="" onerror="this.hidden=true"><img class="photo" hidden alt="クリスマスツリーの写真"><span>クリスマスツリー</span><input type="file" accept="image/*" capture="environment" aria-label="クリスマスツリーを撮影"></label><label class="cell"><img class="sample" src="bingo-2.jpg" alt="" onerror="this.hidden=true"><img class="photo" hidden alt="鳥居の写真"><span>鳥居</span><input type="file" accept="image/*" capture="environment" aria-label="鳥居を撮影"></label><label class="cell"><img class="sample" src="bingo-3.jpg" alt="" onerror="this.hidden=true"><img class="photo" hidden alt="垣生山公園の看板の写真"><span>垣生山公園の看板</span><input type="file" accept="image/*" capture="environment" aria-label="垣生山公園の看板を撮影"></label><label class="cell"><img class="sample" src="bingo-4.jpg" alt="" onerror="this.hidden=true"><img class="photo" hidden alt="フクロウの写真"><span>フクロウ</span><input type="file" accept="image/*" capture="environment" aria-label="フクロウを撮影"></label><label class="cell"><img class="sample" src="bingo-5.jpg" alt="" onerror="this.hidden=true"><img class="photo" hidden alt="友達とのツーショットの写真"><span>友達とのツーショット</span><input type="file" accept="image/*" capture="environment" aria-label="友達とのツーショットを撮影"></label><label class="cell"><img class="sample" src="bingo-6.jpg" alt="" onerror="this.hidden=true"><img class="photo" hidden alt="俳句ポストの写真"><span>俳句ポスト</span><input type="file" accept="image/*" capture="environment" aria-label="俳句ポストを撮影"></label><label class="cell"><img class="sample" src="bingo-7.jpg" alt="" onerror="this.hidden=true"><img class="photo" hidden alt="飛行機の写真"><span>飛行機</span><input type="file" accept="image/*" capture="environment" aria-label="飛行機を撮影"></label><label class="cell"><img class="sample" src="bingo-8.jpg" alt="" onerror="this.hidden=true"><img class="photo" hidden alt="展望マップの写真"><span>展望マップ</span><input type="file" accept="image/*" capture="environment" aria-label="展望マップを撮影"></label><label class="cell"><img class="sample" src="bingo-9.jpg" alt="" onerror="this.hidden=true"><img class="photo" hidden alt="井戸の写真"><span>井戸</span><input type="file" accept="image/*" capture="environment" aria-label="井戸を撮影"></label></div><p>縦・横・斜めのどれか1列でクリア！</p><small>写真はこのブラウザに保存され、サーバーには送信されません。</small><br><small id="storage-status" role="status"></small><button id="reset">最初からやり直す</button><section id="live-players" aria-labelledby="players-title"><h2 id="players-title">みんなの進み具合</h2><p id="live-status" role="status">参加者の状況に接続中…</p><ul id="player-list"></ul></section><div id="bingo-announcement" role="status" aria-atomic="true"></div></div></main><script>
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>垣生山 景色フォトビンゴ</title><style>*{box-sizing:border-box}body{margin:0;background:#edf5ed;color:#234d35;font-family:system-ui,sans-serif;text-align:center}main{max-width:600px;margin:auto;padding:16px}h1{font-size:25px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cell{position:relative;aspect-ratio:1;border:2px solid #83a98a;border-radius:12px;overflow:hidden;background:white;display:grid;place-content:center;gap:5px;font-weight:bold;font-size:14px}.cell input{position:absolute;inset:0;width:100%;height:100%;opacity:0;z-index:3;cursor:pointer}.cell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.cell img[hidden]{display:none}.cell.done span{position:absolute;bottom:0;left:0;right:0;background:#173b29d9;color:white;padding:5px;z-index:2}.cell.win{border:4px solid #e7aa28}#status{padding:12px;background:white;border-radius:12px;font-weight:bold}button{padding:12px;border:1px solid #83a98a;border-radius:10px;background:white;color:#234d35;margin-top:16px}#nickname-form{max-width:320px;margin:24px auto}#nickname-form label{display:block;font-weight:bold;margin-bottom:8px}#nickname{width:100%;padding:12px;border:1px solid #83a98a;border-radius:10px;font:inherit;font-size:16px;color:inherit}#nickname-error:empty{display:none}#live-players{margin-top:18px;padding:12px;background:white;border-radius:12px}#live-players h2{font-size:16px;margin:0 0 8px}#player-list{list-style:none;padding:0;margin:0;max-height:13rem;overflow:auto}#player-list li{padding:5px;overflow-wrap:anywhere}#live-status:empty{display:none}#bingo-announcement:not(:empty){position:fixed;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;max-width:550px;margin:auto;padding:14px;border-radius:12px;background:#234d35;color:white;font-weight:bold;z-index:5;pointer-events:none;overflow-wrap:anywhere}.cell .sample{opacity:.48}.cell.done .sample{display:none}.cell span{position:absolute;bottom:0;left:0;right:0;background:#ffffffd9;padding:5px;z-index:2}.cell .photo{z-index:1}h1{white-space:nowrap;font-size:clamp(15px,5.6vw,25px)}.cell span,.cell.done span{white-space:nowrap;font-size:clamp(8px,2.35vw,14px);padding:5px 1px;letter-spacing:-.025em}#status{white-space:nowrap;font-size:clamp(12px,4vw,16px)}#bingo>p{white-space:nowrap;font-size:clamp(10px,3.5vw,16px)}@media(max-width:380px){main{padding:10px}.grid{gap:5px}}.cell.done .photo{display:block!important;opacity:1;z-index:1}.cell.done .sample{display:none!important}[hidden]{display:none!important}#nickname{position:relative;z-index:4;pointer-events:auto}</style><main><h1>🌿 垣生山 景色フォトビンゴ</h1><form id="nickname-form" hidden><label for="nickname">ニックネーム</label><input id="nickname" type="text" maxlength="24" required aria-describedby="nickname-error"><small>ニックネームとビンゴの進み具合は参加者に表示されます。</small><p id="nickname-error" role="status"></p><button type="submit">ビンゴを始める</button></form><div id="bingo" hidden><p>お題を押して写真を撮ろう！</p><p id="status" aria-live="polite">0 / 9 マス</p><div class="grid"><label class="cell"><img class="sample" src="bingo-1.jpg" alt="" onerror="this.hidden=true"><img class="photo" hidden alt="クリスマスツリーの写真"><span>クリスマスツリー</span><input type="file" accept="image/*" capture="environment" aria-label="クリスマスツリーを撮影"></label><label class="cell"><img class="sample" src="bingo-2.jpg" alt="" onerror="this.hidden=true"><img class="photo" hidden alt="鳥居の写真"><span>鳥居</span><input type="file" accept="image/*" capture="environment" aria-label="鳥居を撮影"></label><label class="cell"><img class="sample" src="bingo-3.jpg" alt="" onerror="this.hidden=true"><img class="photo" hidden alt="垣生山公園の看板の写真"><span>垣生山公園の看板</span><input type="file" accept="image/*" capture="environment" aria-label="垣生山公園の看板を撮影"></label><label class="cell"><img class="sample" src="bingo-4.jpg" alt="" onerror="this.hidden=true"><img class="photo" hidden alt="フクロウの写真"><span>フクロウ</span><input type="file" accept="image/*" capture="environment" aria-label="フクロウを撮影"></label><label class="cell"><img class="sample" src="bingo-5.jpg" alt="" onerror="this.hidden=true"><img class="photo" hidden alt="友達とのツーショットの写真"><span>友達とのツーショット</span><input type="file" accept="image/*" capture="environment" aria-label="友達とのツーショットを撮影"></label><label class="cell"><img class="sample" src="bingo-6.jpg" alt="" onerror="this.hidden=true"><img class="photo" hidden alt="俳句ポストの写真"><span>俳句ポスト</span><input type="file" accept="image/*" capture="environment" aria-label="俳句ポストを撮影"></label><label class="cell"><img class="sample" src="bingo-7.jpg" alt="" onerror="this.hidden=true"><img class="photo" hidden alt="飛行機の写真"><span>飛行機</span><input type="file" accept="image/*" capture="environment" aria-label="飛行機を撮影"></label><label class="cell"><img class="sample" src="bingo-8.jpg" alt="" onerror="this.hidden=true"><img class="photo" hidden alt="展望マップの写真"><span>展望マップ</span><input type="file" accept="image/*" capture="environment" aria-label="展望マップを撮影"></label><label class="cell"><img class="sample" src="bingo-9.jpg" alt="" onerror="this.hidden=true"><img class="photo" hidden alt="井戸の写真"><span>井戸</span><input type="file" accept="image/*" capture="environment" aria-label="井戸を撮影"></label></div><p>縦・横・斜めのどれか1列でクリア！</p><small>写真はこのブラウザに保存され、サーバーには送信されません。</small><br><small id="storage-status" role="status"></small><button id="reset">最初からやり直す</button><section id="live-players" aria-labelledby="players-title"><h2 id="players-title">みんなの進み具合</h2><p id="live-status" role="status">参加者の状況に接続中…</p><ul id="player-list"></ul></section><div id="bingo-announcement" role="status" aria-atomic="true"></div></div></main><script>
 const nicknameForm = document.querySelector('#nickname-form');
 const nicknameInput = document.querySelector('#nickname');
 const nicknameError = document.querySelector('#nickname-error');
 const bingo = document.querySelector('#bingo');
-const boardPath = location.pathname.replace(/\/index\.html$/, '/');
+const boardPath = '/habuyama-photo-bingo/';
 let roundStart = 1797155910000;
 try { roundStart = Number(localStorage.getItem('habuyama:round')) || roundStart; } catch(e) {}
 const roundSuffix = roundStart === 1797155910000 ? '' : ':' + roundStart;
+const cookieGet = key => { try { return decodeURIComponent(document.cookie.split('; ').find(x=>x.startsWith(key+'='))?.slice(key.length+1)||''); } catch(e){return '';} };
+const cookieSet = (key,value) => { document.cookie=key+'='+encodeURIComponent(value)+'; Max-Age=31536000; Path=/habuyama-photo-bingo/; SameSite=Lax; Secure'; };
 const nicknameKey = 'habuyama-photo-bingo:nickname:round-20261213:' + boardPath + roundSuffix;
 
 function showBingo() {
@@ -16,11 +18,12 @@ function showBingo() {
 
 let nickname = '';
 try {
-  nickname = localStorage.getItem(nicknameKey)?.trim() || '';
+  nickname = localStorage.getItem(nicknameKey)?.trim() || cookieGet('habuyama_name_'+roundStart);
 } catch (error) {
   // The form remains usable when browser storage is disabled.
 }
 
+if (!nickname) nickname = cookieGet('habuyama_name_'+roundStart);
 if (nickname) showBingo();
 else nicknameForm.hidden = false;
 
@@ -37,6 +40,8 @@ nicknameForm.addEventListener('submit', event => {
   } catch (error) {
     // Continue with the nickname for this visit.
   }
+  cookieSet('habuyama_name_'+roundStart,nickname);
+  if (db) transaction('readwrite',store=>store.put({key:'nickname',value:nickname})).catch(()=>{});
   showBingo();
   if (lastBoard) shareBoard(lastBoard.count, lastBoard.bingo, false);
 });
@@ -206,7 +211,7 @@ function showPhoto(i, url) {
 
 function openBoard() {
   return new Promise((resolve, reject) => {
-    const request = indexedDB.open('habuyama-photo-bingo:photo-round-20261213:' + boardPath, 1);
+    const request = indexedDB.open('habuyama-photo-bingo:photo-round-20261213:' + boardPath + roundSuffix, 1);
     let timedOut = false;
     const timeout = setTimeout(() => {
       timedOut = true;
@@ -276,12 +281,15 @@ async function restore() {
       const request = store.getAll();
       request.onsuccess = () => done(request.result);
     });
+    if (!nickname) { const savedName=records.find(x=>x.key==='nickname')?.value; if(savedName){nickname=savedName;showBingo();} }
+    if(nickname) await transaction('readwrite',store=>store.put({key:'nickname',value:nickname}));
     boardVersion = records.find(record => record.key === resetKey)?.version ?? null;
     const saved = records.filter(({key}) => Number.isInteger(key) && key >= 0 && key < cells.length);
     const photos = await Promise.allSettled(saved.map(({blob}) => photoURL(blob)));
     photos.forEach((photo, i) => {
       if (photo.status === 'fulfilled') showPhoto(saved[i].key, photo.value);
     });
+    for(let i=0;i<cells.length;i++){if(!urls[i]){try{const backup=localStorage.getItem(nicknameKey+':photo:'+i);if(backup)showPhoto(i,backup);}catch(e){}}}
     update();
     storageStatus.textContent = photos.some(photo => photo.status === 'rejected')
       ? '読み込めない写真があります。そのマスは撮り直してください。'
@@ -289,6 +297,7 @@ async function restore() {
   } catch (error) {
     db?.close();
     db = undefined;
+    for(let i=0;i<cells.length;i++){try{const backup=localStorage.getItem(nicknameKey+':photo:'+i);if(backup)showPhoto(i,backup);}catch(e){}}
     update();
     storageStatus.textContent = '保存した写真を読み込めません。このまま撮った写真は一時表示のみです。';
   } finally {
@@ -336,9 +345,11 @@ inputs.forEach((input, i) => {
         url = null;
         update(true);
         storageStatus.textContent = '写真を保存しています…';
-        const saved = db ? await savePhoto(i, blob) : null;
+        let backupSaved=false;
+        try { const im=images[i]; if(im.decode) await im.decode(); const canvas=document.createElement('canvas'); const scale=Math.min(1,640/Math.max(im.naturalWidth,im.naturalHeight));canvas.width=Math.max(1,Math.round(im.naturalWidth*scale));canvas.height=Math.max(1,Math.round(im.naturalHeight*scale));canvas.getContext('2d').drawImage(im,0,0,canvas.width,canvas.height);localStorage.setItem(nicknameKey+':photo:'+i,canvas.toDataURL('image/jpeg',0.65));backupSaved=true;}catch(e){}
+        const saved = db ? await savePhoto(i, blob).catch(()=>false) : null;
         if (selectedGeneration !== generation) return;
-        storageStatus.textContent = saved ? '' : '写真は表示されていますが保存できませんでした。ページを閉じると消える場合があります。';
+        storageStatus.textContent = (saved || backupSaved) ? '端末に保存しました。' : '写真は表示されていますが保存できませんでした。ページを閉じると消える場合があります。';
       } catch (error) {
         if (selectedGeneration === generation) {
           storageStatus.textContent = '写真を保存できませんでした。空き容量やブラウザの設定を確認し、もう一度お試しください。';
@@ -361,8 +372,10 @@ reset.addEventListener('click', () => {
       const version = crypto.randomUUID();
       await transaction('readwrite', store => {
         store.clear();
+        store.put({key:'nickname',value:nickname});
         store.put({key: resetKey, version});
       });
+      for(let i=0;i<cells.length;i++){try{localStorage.removeItem(nicknameKey+':photo:'+i);}catch(e){}}
       boardVersion = version;
       cells.forEach((_, i) => showPhoto(i, null));
       update();
