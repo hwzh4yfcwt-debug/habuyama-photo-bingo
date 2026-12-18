@@ -4,8 +4,10 @@ const nicknameInput = document.querySelector('#nickname');
 const nicknameError = document.querySelector('#nickname-error');
 const bingo = document.querySelector('#bingo');
 const boardPath = location.pathname.replace(/\/index\.html$/, '/');
-const roundStart = 1797155910000;
-const nicknameKey = 'habuyama-photo-bingo:nickname:round-20261213:' + boardPath;
+let roundStart = 1797155910000;
+try { roundStart = Number(localStorage.getItem('habuyama:round')) || roundStart; } catch(e) {}
+const roundSuffix = roundStart === 1797155910000 ? '' : ':' + roundStart;
+const nicknameKey = 'habuyama-photo-bingo:nickname:round-20261213:' + boardPath + roundSuffix;
 
 function showBingo() {
   nicknameForm.hidden = true;
@@ -95,6 +97,23 @@ async function connectSharedBoard() {
   const user = auth.currentUser || (await signInAnonymously(auth)).user;
   const shared = database.getDatabase(app);
   const own = database.ref(shared, 'players/' + user.uid);
+  const roundRef = database.ref(shared, 'roundStart');
+  try {
+    const snapshot = await database.get(roundRef);
+    const next = snapshot.val();
+    if (typeof next === 'number' && next > roundStart) {
+      localStorage.setItem('habuyama:round', String(next));
+      location.reload();
+      return;
+    }
+  } catch(e) { console.warn('Round check:', e); }
+  database.onValue(roundRef, snapshot => {
+    const next = snapshot.val();
+    if (typeof next === 'number' && next > roundStart) {
+      try { localStorage.setItem('habuyama:round', String(next)); location.reload(); }
+      catch(e) { liveStatus.textContent = '新しいイベントです。ブラウザの保存設定を確認してください。'; }
+    }
+  }, ()=>{});
   const newest = database.query(database.ref(shared, 'players'),
     database.orderByChild('updatedAt'), database.limitToLast(100));
   const seenWins = new Map();
