@@ -172,7 +172,7 @@ function update(announce = false) {
   });
   const count = urls.filter(Boolean).length;
   status.textContent = (wins.length ? '🎉 BINGO！　' : '') + count + ' / ' + cells.length + ' マス';
-  shareBoard(count, wins.length > 0, announce);
+  try { shareBoard(count, wins.length > 0, announce); } catch (error) { console.warn('Bingo sync:', error); }
 }
 
 function showPhoto(i, url) {
@@ -294,7 +294,6 @@ queue = restore();
 inputs.forEach((input, i) => {
   input.addEventListener('change', () => {
     const blob = input.files[0];
-    input.value = '';
     if (!blob) return;
     const selectedGeneration = generation;
     queue = queue.then(async () => {
@@ -306,25 +305,24 @@ inputs.forEach((input, i) => {
         if (selectedGeneration === generation) {
           storageStatus.textContent = '写真を読み込めませんでした。別の写真をお試しください。';
         }
+        input.value = '';
         return;
       }
       try {
         if (selectedGeneration !== generation) return;
-        const saved = db ? await savePhoto(i, blob) : null;
-        if (selectedGeneration !== generation) return;
-        if (saved === false) {
-          storageStatus.textContent = '別のタブでリセットされました。ページを開き直してください。';
-          return;
-        }
         showPhoto(i, url);
         url = null;
         update(true);
-        storageStatus.textContent = saved ? '' : '写真は一時表示のみです。このページを閉じると消えます。';
+        storageStatus.textContent = '写真を保存しています…';
+        const saved = db ? await savePhoto(i, blob) : null;
+        if (selectedGeneration !== generation) return;
+        storageStatus.textContent = saved ? '' : '写真は表示されていますが保存できませんでした。ページを閉じると消える場合があります。';
       } catch (error) {
         if (selectedGeneration === generation) {
           storageStatus.textContent = '写真を保存できませんでした。空き容量やブラウザの設定を確認し、もう一度お試しください。';
         }
       } finally {
+        input.value = '';
         if (url) URL.revokeObjectURL(url);
       }
     });
