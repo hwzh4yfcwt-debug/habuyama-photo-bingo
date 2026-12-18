@@ -8,7 +8,7 @@ function render(){const active=rows.filter(p=>p.updatedAt>=round);el('stats').te
 try{await auth.authStateReady();const user=auth.currentUser||(await signInAnonymously(auth)).user;el('uid').textContent=user.uid;
 onValue(query(ref(db,'players'),orderByChild('updatedAt'),limitToLast(100)),s=>{rows=Object.values(s.val()||{}).reverse();render();},e=>el('stats').textContent=e.message);
 onValue(ref(db,'roundStart'),s=>{round=s.val()||1797155910000;render();},()=>{});
-onValue(ref(db,'admins/'+user.uid),s=>{el('reset').disabled=s.val()!==true;},()=>{});
-el('reset').onclick=async()=>{if(prompt('操作確認用の暗証番号')!=='1219'||!confirm('全参加者の進捗をリセットしますか？'))return;try{await set(ref(db,'roundStart'),serverTimestamp());el('message').textContent='リセット完了';}catch(e){el('message').textContent='権限設定を確認してください。';}};
+onValue(ref(db,'admins/'+user.uid),s=>{el('reset').disabled=s.val()!==true;el('message').textContent=s.val()===true?'運営権限を確認しました。':'運営権限がありません。登録値：'+JSON.stringify(s.val());},e=>{el('message').textContent='権限取得エラー：'+e.message;});
+el('reset').onclick=async()=>{if(prompt('操作確認用の暗証番号')!=='1219'||!confirm('全参加者の進捗をリセットしますか？'))return;try{await set(ref(db,'roundStart'),serverTimestamp());el('message').textContent='リセット完了';}catch(e){el('message').textContent='リセット失敗：'+e.message;}};
 }catch(e){el('stats').textContent='接続できません：'+e.message;}
 </script></html>
